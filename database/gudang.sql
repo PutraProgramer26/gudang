@@ -175,7 +175,7 @@ CREATE TABLE `tbl_user` (
   `nama_user` varchar(30) NOT NULL,
   `username` varchar(30) NOT NULL,
   `password` varchar(255) NOT NULL,
-  `hak_akses` enum('Administrator','Admin Gudang','Kepala Gudang') NOT NULL,
+  `hak_akses` enum('Administrator','Admin Gudang','Kepala Gudang','Admin APD') NOT NULL,
   PRIMARY KEY (`id_user`)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
