@@ -11,8 +11,8 @@ else {
   require_once "config/database.php";
 
   if (isset($_SESSION['hak_akses']) && $_SESSION['hak_akses'] === 'Admin APD' &&
-      (!isset($_GET['module']) || !in_array($_GET['module'], array('jadwal_apd', 'form_ubah_password'), true))) {
-    echo '<script>alert("tidak memiliki Akses");window.location.replace("main.php?module=jadwal_apd");</script>';
+      (!isset($_GET['module']) || $_GET['module'] !== 'jadwal_apd')) {
+    echo '<script>alert("anda tidak memiliki akses");window.location.replace("main.php?module=jadwal_apd");</script>';
     exit;
   }
 

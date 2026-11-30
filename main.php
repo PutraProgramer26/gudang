@@ -240,7 +240,7 @@ else { ?>
           return;
         }
         event.preventDefault();
-        window.alert('tidak memiliki Akses');
+        window.alert('anda tidak memiliki akses');
       });
     </script>
   </body>
