@@ -233,6 +233,16 @@ else { ?>
     <script src="assets/js/plugin.js"></script>
     <script src="assets/js/form-validation.js"></script>
     <script src="assets/js/theme.js"></script>
+    <script>
+      document.addEventListener('click', function(event) {
+        var link = event.target.closest('a.access-denied-feature');
+        if (!link) {
+          return;
+        }
+        event.preventDefault();
+        window.alert('tidak memiliki Akses');
+      });
+    </script>
   </body>
 
   </html>

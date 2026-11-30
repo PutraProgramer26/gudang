@@ -10,6 +10,12 @@ else {
   // panggil file "database.php" untuk koneksi ke database
   require_once "config/database.php";
 
+  if (isset($_SESSION['hak_akses']) && $_SESSION['hak_akses'] === 'Admin APD' &&
+      (!isset($_GET['module']) || !in_array($_GET['module'], array('jadwal_apd', 'form_ubah_password'), true))) {
+    echo '<script>alert("tidak memiliki Akses");window.location.replace("main.php?module=jadwal_apd");</script>';
+    exit;
+  }
+
   // pemanggilan file halaman konten sesuai "module" yang dipilih
   // jika module yang dipilih "dashboard"
   if ($_GET['module'] == 'dashboard') {
@@ -95,7 +101,7 @@ else {
   elseif ($_GET['module'] == 'spp') {
     include "modules/spp/tampil_data.php";
   }
-  elseif ($_GET['module'] == 'jadwal_apd' && in_array($_SESSION['hak_akses'], array('Administrator', 'Admin Gudang', 'Kepala Gudang'), true)) {
+  elseif ($_GET['module'] == 'jadwal_apd' && in_array($_SESSION['hak_akses'], array('Administrator', 'Admin Gudang', 'Kepala Gudang', 'Admin APD'), true)) {
     include "modules/jadwal-apd/tampil_data.php";
   }
   // jika module yang dipilih "penyesuaian_stok"

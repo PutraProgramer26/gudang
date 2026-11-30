@@ -135,8 +135,8 @@ while ($employeeRow = mysqli_fetch_assoc($employeeResult)) {
   $employees[] = $employeeRow['nama_karyawan'];
 }
 
-$isApdAdministrator = isset($_SESSION['hak_akses']) && $_SESSION['hak_akses'] === 'Administrator';
-$canRecordApd = isset($_SESSION['hak_akses']) && in_array($_SESSION['hak_akses'], array('Administrator', 'Admin Gudang'), true);
+$isApdAdministrator = isset($_SESSION['hak_akses']) && in_array($_SESSION['hak_akses'], array('Administrator', 'Admin APD'), true);
+$canRecordApd = isset($_SESSION['hak_akses']) && in_array($_SESSION['hak_akses'], array('Administrator', 'Admin Gudang', 'Admin APD'), true);
 $editBiodata = isset($_GET['edit_biodata']) && $_GET['edit_biodata'] === '1' && $isApdAdministrator;
 $editBiodataName = $editBiodata && isset($_GET['nama_karyawan_lama']) && is_string($_GET['nama_karyawan_lama'])
   ? trim($_GET['nama_karyawan_lama']) : '';

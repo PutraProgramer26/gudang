@@ -60,6 +60,16 @@ else {
               </button>
             </div>';
     }
+    elseif ($_GET['pesan'] == 5) {
+      echo '<div class="alert alert-notify alert-danger alert-dismissible fade show" role="alert">
+              <span data-notify="icon" class="fas fa-times"></span>
+              <span data-notify="title" class="text-danger">Gagal!</span>
+              <span data-notify="message">Hak akses yang dipilih tidak valid.</span>
+              <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>';
+    }
   }
 ?>
   <div class="panel-header bg-secondary-gradient">

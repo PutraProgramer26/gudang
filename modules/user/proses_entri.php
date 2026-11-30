@@ -18,7 +18,12 @@ else {
     $nama_user = mysqli_real_escape_string($mysqli, trim($_POST['nama_user']));
     $username  = mysqli_real_escape_string($mysqli, trim($_POST['username']));
     $password  = mysqli_real_escape_string($mysqli, $_POST['password']);
-    $hak_akses = mysqli_real_escape_string($mysqli, trim($_POST['hak_akses']));
+    $hakAkses = isset($_POST['hak_akses']) && is_string($_POST['hak_akses']) ? trim($_POST['hak_akses']) : '';
+    if (!in_array($hakAkses, array('Administrator', 'Admin Gudang', 'Kepala Gudang', 'Admin APD'), true)) {
+      header('location: ../../main.php?module=user&pesan=5');
+      exit;
+    }
+    $hak_akses = mysqli_real_escape_string($mysqli, $hakAkses);
 
     // enkripsi password menggunakan password_hash()
     // tentukan cost (menentukan seberapa banyak proses hash dilakukan)

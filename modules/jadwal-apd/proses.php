@@ -6,7 +6,7 @@ if (empty($_SESSION['username'])) {
   exit;
 }
 
-if (!isset($_SESSION['hak_akses']) || !in_array($_SESSION['hak_akses'], array('Administrator', 'Admin Gudang', 'Kepala Gudang'), true)) {
+if (!isset($_SESSION['hak_akses']) || !in_array($_SESSION['hak_akses'], array('Administrator', 'Admin Gudang', 'Kepala Gudang', 'Admin APD'), true)) {
   header('location: ../../main.php?module=dashboard');
   exit;
 }
@@ -29,14 +29,14 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' ||
 }
 
 $action = isset($_POST['aksi']) && is_string($_POST['aksi']) ? $_POST['aksi'] : 'tambah';
-$isAdministrator = $_SESSION['hak_akses'] === 'Administrator';
-$canRecordApd = in_array($_SESSION['hak_akses'], array('Administrator', 'Admin Gudang'), true);
+$canManageApd = in_array($_SESSION['hak_akses'], array('Administrator', 'Admin APD'), true);
+$canRecordApd = in_array($_SESSION['hak_akses'], array('Administrator', 'Admin Gudang', 'Admin APD'), true);
 $isBiodataEdit = $action === 'ubah_biodata';
 if ($action === 'tambah' && !$canRecordApd) {
   jadwal_apd_redirect_error('Role Kepala Gudang hanya dapat melihat jadwal dan riwayat APD.');
 }
-if (in_array($action, array('ubah', 'hapus', 'ubah_biodata'), true) && !$isAdministrator) {
-  jadwal_apd_redirect_error('Fitur edit dan hapus riwayat hanya dapat digunakan oleh Administrator.');
+if (in_array($action, array('ubah', 'hapus', 'ubah_biodata'), true) && !$canManageApd) {
+  jadwal_apd_redirect_error('Fitur edit dan hapus riwayat hanya dapat digunakan oleh Administrator atau Admin APD.');
 }
 
 if ($isBiodataEdit) {

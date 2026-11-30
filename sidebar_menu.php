@@ -13,7 +13,7 @@ else {
     <h4 class="text-section">Inventory</h4>
   </li>
   <li class="nav-item <?php echo $_GET['module'] == 'inventory' ? 'active' : ''; ?>">
-    <a href="?module=inventory">
+    <a href="?module=inventory" <?php echo isset($_SESSION['hak_akses']) && $_SESSION['hak_akses'] === 'Admin APD' ? 'class="access-denied-feature"' : ''; ?>>
       <i class="fas fa-warehouse"></i>
       <p>Data Inventory Gudang</p>
     </a>
@@ -21,7 +21,58 @@ else {
 <?php
   // pengecekan hak akses untuk menampilkan menu sesuai dengan hak akses
   // jika hak akses = Administrator, tampilkan menu
-  if ($_SESSION['hak_akses'] == 'Administrator') {
+  if ($_SESSION['hak_akses'] === 'Admin APD') {
+    $menuAdminApd = array(
+      array('Inventory', array(
+        array('Dashboard', 'dashboard', 'fa-home'),
+        array('Data Barang', 'barang', 'fa-clone'),
+        array('Jenis Barang', 'jenis', 'fa-tags'),
+        array('Satuan', 'satuan', 'fa-ruler'),
+      )),
+      array('Transaksi', array(
+        array('Barang Masuk', 'barang_masuk', 'fa-sign-in-alt'),
+        array('Barang Keluar', 'barang_keluar', 'fa-sign-out-alt'),
+        array('Surat Jalan Generator', 'surat_jalan', 'fa-file-signature'),
+        array('SPP', 'spp', 'fa-clipboard-list'),
+        array('Penyesuaian Stok', 'penyesuaian_stok', 'fa-adjust'),
+      )),
+      array('Laporan', array(
+        array('Laporan Stok', 'laporan_stok', 'fa-file-signature'),
+        array('Laporan Barang Masuk', 'laporan_barang_masuk', 'fa-file-import'),
+        array('Laporan Barang Keluar', 'laporan_barang_keluar', 'fa-file-export'),
+      )),
+      array('Pengaturan', array(
+        array('Manajemen User', 'user', 'fa-user'),
+      )),
+    );
+    foreach ($menuAdminApd as $bagianMenu) { ?>
+      <li class="nav-section">
+        <span class="sidebar-mini-icon"><i class="fa fa-ellipsis-h"></i></span>
+        <h4 class="text-section"><?php echo htmlspecialchars($bagianMenu[0], ENT_QUOTES, 'UTF-8'); ?></h4>
+      </li>
+      <?php foreach ($bagianMenu[1] as $menuItem) { ?>
+        <li class="nav-item">
+          <a href="?module=<?php echo rawurlencode($menuItem[1]); ?>" class="access-denied-feature">
+            <i class="fas <?php echo htmlspecialchars($menuItem[2], ENT_QUOTES, 'UTF-8'); ?>"></i>
+            <p><?php echo htmlspecialchars($menuItem[0], ENT_QUOTES, 'UTF-8'); ?></p>
+          </a>
+        </li>
+      <?php } ?>
+    <?php } ?>
+    <li class="nav-section">
+      <span class="sidebar-mini-icon"><i class="fa fa-ellipsis-h"></i></span>
+      <h4 class="text-section">APD</h4>
+    </li>
+    <li class="nav-item <?php echo isset($_GET['module']) && $_GET['module'] === 'jadwal_apd' ? 'active' : ''; ?>">
+      <a href="?module=jadwal_apd">
+        <i class="fas fa-user-shield"></i>
+        <p>Jadwal Pengambilan APD</p>
+      </a>
+    </li>
+<?php
+  }
+  // jika hak akses = Administrator, tampilkan menu
+  elseif ($_SESSION['hak_akses'] == 'Administrator') {
     // pengecekan menu aktif
     // jika menu dashboard dipilih, menu dashboard aktif
     if ($_GET['module'] == 'dashboard') { ?>
