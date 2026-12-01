@@ -2,6 +2,65 @@
   color-scheme: light;
 }
 
+@keyframes gudang-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.main-panel .content > .panel-header,
+.main-panel .content > .page-inner {
+  animation: gudang-page-enter .42s ease-out both;
+}
+
+.main-panel .content > .page-inner {
+  animation-delay: .06s;
+}
+
+.main-panel .content .card {
+  transition: box-shadow .22s ease, transform .22s ease, border-color .22s ease;
+}
+
+.main-panel .content .card:hover {
+  border-color: rgba(104, 97, 206, .2);
+  box-shadow: 0 8px 24px rgba(32, 41, 58, .08);
+  transform: translateY(-2px);
+}
+
+.sidebar .nav > .nav-item > a,
+.sidebar .nav-collapse li a,
+.theme-toggle,
+.btn {
+  transition: color .18s ease, background-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.sidebar .nav > .nav-item > a:hover,
+.sidebar .nav-collapse li a:hover {
+  transform: translateX(3px);
+}
+
+.btn:not(:disabled):not(.disabled):hover {
+  transform: translateY(-1px);
+}
+
+.btn:not(:disabled):not(.disabled):active {
+  transform: translateY(0) scale(.98);
+}
+
+.theme-toggle:hover {
+  opacity: .82;
+}
+
+.form-control,
+.custom-select {
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+
 .theme-toggle {
   border: 0;
   background: transparent;
@@ -162,4 +221,15 @@ body[data-theme="dark"] .sidebar .nav > .nav-item a:hover {
 
 body[data-theme="dark"] .close {
   color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }
