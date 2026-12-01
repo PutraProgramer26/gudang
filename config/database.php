@@ -1,6 +1,6 @@
 <?php
 // deklarasi parameter koneksi database
-$host     = "localhost";            // server database, default “localhost” atau “127.0.0.1”
+$host     = "srv1865.hstgr.io";            // server database, default “localhost” atau “127.0.0.1”
 $username = "u170828859_uhyhjh";                 // username database, default “root”
 $password = "Programer260705";                     // password database, default kosong
 $database = "u170828859_uhyhjh"; // memilih database yang akan digunakan
