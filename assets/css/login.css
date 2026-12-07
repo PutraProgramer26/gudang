@@ -2,9 +2,18 @@
 .login {
   min-height: 100vh;
   overflow-x: hidden;
-  background: linear-gradient(-45deg, #1f188f, #4b45bd, #6861ce, #3430a5) !important;
-  background-size: 300% 300% !important;
-  animation: login-gradient 14s ease infinite;
+  background: #4b45bd !important;
+}
+
+.login::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(-45deg, #1f188f, #4b45bd, #6861ce, #3430a5);
+  background-size: 300% 300%;
+  animation: login-gradient 14s ease-in-out infinite;
 }
 
 .login .wrapper.wrapper-login {
@@ -13,7 +22,7 @@
   align-items: center;
   min-height: 100vh;
   position: relative;
-  z-index: 1;
+  z-index: 2;
   padding: 24px 15px;
 }
 
@@ -39,7 +48,7 @@
 .login-ambient {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: 1;
   overflow: hidden;
   pointer-events: none;
 }
