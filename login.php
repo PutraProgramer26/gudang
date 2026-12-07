@@ -39,6 +39,12 @@
 </head>
 
 <body class="login">
+  <div class="login-ambient" aria-hidden="true">
+    <span class="login-orb login-orb-one"></span>
+    <span class="login-orb login-orb-two"></span>
+    <span class="login-orb login-orb-three"></span>
+  </div>
+
   <?php
   // menampilkan pesan sesuai dengan proses yang dijalankan
   // jika pesan tersedia
@@ -131,6 +137,15 @@
 
   <!-- Custom Scripts -->
   <script src="assets/js/form-validation.js"></script>
+  <script>
+    document.querySelector('.needs-validation').addEventListener('submit', function(event) {
+      if (event.target.checkValidity()) {
+        var button = event.target.querySelector('.btn-login');
+        button.classList.add('is-loading');
+        button.setAttribute('aria-label', 'Sedang masuk');
+      }
+    });
+  </script>
 </body>
 
 </html>
